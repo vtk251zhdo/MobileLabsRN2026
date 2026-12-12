@@ -1,56 +1,109 @@
-# Welcome to your Expo app 👋
+# Лабораторна робота №5: Робота з файловою системою в React Native з використанням бібліотеки `expo-file-system`
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Опис проєкту
 
-## Get started
+Мобільний застосунок **«Файловий менеджер»**, розроблений у середовищі **React Native (Expo SDK)** з використанням сучасного об'єктно-орієнтованого API бібліотеки `expo-file-system` (класи `File`, `Directory`, `Paths` без використання застарілого `expo-file-system/legacy`), файлової навігації **Expo Router** та захисту безпечних зон екрана (`react-native-safe-area-context`).
 
-1. Install dependencies
+### Реалізований функціонал:
 
+* **Статистика використання пам'яті пристрою (головний екран):**
+   * відображення загального обсягу внутрішнього сховища (`Paths.totalDiskSpace`);
+   * відображення обсягу вільного простору (`Paths.availableDiskSpace`);
+   * розрахунок та візуалізація зайнятого простору (у байтах/гігабайтах та у відсотках).
+* **Навігація по локальній файловій системі:**
+   * відображення поточного шляху у вигляді інтерактивного рядка (breadcrumb);
+   * виведення переліку папок і файлів поточної директорії через компонент `FlatList` із візуальним розмежуванням типів об'єктів;
+   * перехід у вкладені директорії та повернення на рівень вище (кнопка «Вгору» через `parentDirectory`).
+* **Створення файлів та папок:**
+   * модальні вікна з полями введення `TextInput` для створення нових директорій та текстових файлів формату `.txt` із початковим вмістом.
+* **Читання та редагування `.txt` файлів:**
+   * окремий екран редактора (навігація через Expo Router) для перегляду тексту, внесення змін та збереження оновленого вмісту на диск.
+* **Видалення файлів і папок:**
+   * видалення обраного файлу або директорії з попереднім підтвердженням через нативний діалог `Alert.alert()`.
+* **Перегляд детальної інформації про об'єкт:**
+   * модальне вікно властивостей та панель атрибутів у редакторі з відображенням назви, типу файлу (за розширенням), розміру (у форматованому вигляді та байтах) і дати останньої модифікації.
+
+---
+
+## Інструкція із запуску
+
+1. Перейдіть до директорії лабораторної роботи у терміналі:
+   ```bash
+   cd lab5
+   ```
+2. Встановіть усі залежності проєкту:
    ```bash
    npm install
    ```
-
-2. Start the app
-
+3. Запустіть локальний сервер розробки Expo:
    ```bash
    npx expo start
    ```
+   *Додаткові параметри запуску за потреби:*
+   * `npx expo start --clear` — запуск із попереднім очищенням кешу Metro Bundler;
+   * `npx expo start --tunnel` — запуск через тунельоване з'єднання, якщо мобільний пристрій і ПК перебувають у різних мережах.
+4. Відкрийте застосунок на емуляторі Android/iOS (натиснувши `a` або `i` у терміналі) або відскануйте QR-код через мобільний клієнт **Expo Go**.
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Скріншоти роботи застосунку
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+> **Примітка перед завантаженням на GitHub:** створіть у папці `lab5` директорію `screenshots` і додайте туди скріншоти екранів застосунку з іменами `main.png`, `modal.png` та `editor.png`.
 
-## Get a fresh project
+|   Головний екран («Провідник»)    |                        Властивості / Створення об'єкта                        |        Редактор `.txt` файлу         |
+|:---------------------------------:|:-----------------------------------------------------------------------------:|:------------------------------------:|
+| ![Провідник](./screenshots/img.png) | ![Властивості](./screenshots/img_1.png) ![Створення](./screenshots/img_4.png) | ![Редактор](./screenshots/img_2.png) |
 
-When you're ready, run:
+---
 
-```bash
-npm run reset-project
-```
+## Висновки
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Під час виконання лабораторної роботи №5 було опановано роботу з локальною файловою системою мобільного пристрою в React Native за допомогою сучасного об'єктно-орієнтованого API бібліотеки `expo-file-system` (`File`, `Directory`, `Paths`). На практиці реалізовано аналіз дискового простору пристрою, ієрархічну навігацію директоріями, CRUD-операції над папками й текстовими файлами `.txt`, отримання метаданих об'єктів файлової системи та безпечне видалення даних із підтвердженням користувача.
 
-### Other setup steps
+---
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Відповіді на контрольні запитання
 
-## Learn more
+### 1. Які основні директорії надає бібліотека `expo-file-system` (зокрема `documentDirectory` та `cacheDirectory`) і в чому полягає різниця між ними?
 
-To learn more about developing your project with Expo, look at the following resources:
+У сучасному API `expo-file-system` стандартні директорії представлені як екземпляри класу `Directory` через властивості об'єкта `Paths` (`Paths.document`, `Paths.cache`, `Paths.bundle`), які у попередньому legacy API відповідали рядковим константам `FileSystem.documentDirectory` та `FileSystem.cacheDirectory`:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+* **`Paths.document` (`documentDirectory`):** постійна (персистентна) приватна директорія застосунку. Призначена для зберігання важливих файлів, створених користувачем, документів, локальних баз даних та налаштувань. Дані в цій директорії зберігаються протягом усього часу встановлення застосунку, не видаляються системою автоматично та можуть включатися до резервних копій ОС (наприклад, iCloud / Google Backup).
+* **`Paths.cache` (`cacheDirectory`):** директорія для тимчасових файлів і кешу (завантажених зображень, тимчасових медіафайлів, кешованих відповідей мережі). Головна відмінність полягає в тому, що операційна система (Android або iOS) може автоматично очистити вміст цієї директорії без попередження, коли на пристрої не вистачає вільного місця.
+* **`Paths.bundle` (`bundleDirectory`):** директорія лише для читання, у якій знаходяться статичні файли та ресурси, запаковані безпосередньо у збірку застосунку.
 
-## Join the community
+### 2. Які базові методи `expo-file-system` використовуються для читання, запису, створення директорій та видалення файлів і папок?
 
-Join our community of developers creating universal apps.
+У новому об'єктно-орієнтованому API `expo-file-system` робота ведеться через методи екземплярів класів **`File`** та **`Directory`**:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+* **Створення директорії:**
+   * `directory.create({ intermediates: true })` — створює директорію (прапорець `intermediates: true` дозволяє автоматично створити всі проміжні батьківські папки, якщо їх ще не існує);
+   * `parentDirectory.createDirectory(name)` — створює вкладену директорію всередині поточної.
+* **Читання вмісту директорії:**
+   * `directory.list()` — повертає масив об'єктів `(File | Directory)[]`, що знаходяться всередині директорії.
+* **Створення та запис файлів:**
+   * `file.create()` — створює новий порожній файл у файловій системі;
+   * `file.write(content)` — записує текстові (`string`) або бінарні (`Uint8Array`) дані у файл.
+* **Читання вмісту файлів:**
+   * `await file.text()` (асинхронне) або `file.textSync()` (синхронне) — зчитує вміст файлу у вигляді рядка UTF-8;
+   * `await file.bytes()` / `file.bytesSync()` — зчитує байти файлу;
+   * `await file.base64()` / `file.base64Sync()` — зчитує вміст у форматі Base64.
+* **Видалення файлів і папок:**
+   * `file.delete()` — видаляє файл;
+   * `directory.delete()` — видаляє директорію разом з усім її вмістом.
+
+### 3. Як отримати метадані про об'єкт файлової системи (розмір, дату останньої модифікації) та інформацію про загальний і вільний обсяг пам'яті пристрою?
+
+* **Отримання метаданих файлу або директорії:**
+  Використовується метод **`file.info()`** (або **`directory.info()`**), який повертає об'єкт з атрибутами об'єкта файлової системи:
+   * `exists` (`boolean`) — чи існує об'єкт;
+   * `size` (`number`) — розмір файлу в байтах;
+   * `modificationTime` (`number`) — часова мітка (timestamp) останньої зміни файлу;
+   * `uri` (`string`) — повний шлях до об'єкта.
+     *(Також розмір і факт існування можна отримати безпосередньо через властивості `file.size` та `file.exists`).*
+
+* **Отримання інформації про обсяг пам'яті пристрою:**
+  Використовуються статичні властивості простору імен **`Paths`**:
+   * **`Paths.totalDiskSpace`** — повертає загальний обсяг внутрішнього сховища пристрою в байтах;
+   * **`Paths.availableDiskSpace`** — повертає обсяг вільного (доступного) простору на пристрої в байтах;
+   * **Зайнятий простір** розраховується як різниця між загальним та вільним обсягом: `Paths.totalDiskSpace - Paths.availableDiskSpace`.
